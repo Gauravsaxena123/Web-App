@@ -1,15 +1,26 @@
 package com.spring.mvc.controller;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 @Controller
 public class WelcomeController {
 
-@RequestMapping("/")
+//@RequestMapping(value="/login" , method = RequestMethod.GET)
+	@GetMapping("/")
 public String greeting() 
 {
 	System.out.println("WelcomeController.greeting()");
-return"index.jsp";	
+return"index";	
+}
+	
+	@GetMapping("/sign-up")
+public String creatingUser() 
+{
+	System.out.println("WelcomeController.creatingUser()");
+return"sucess";	
 }
 }
+
